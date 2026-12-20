@@ -1,0 +1,688 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>آزمون درس ۵ علوم سوم: آب، ماده باارزش</title>
+    <!-- بارگذاری فونت وزیرمتن از گوگل فونت -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- بارگذاری Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Vazirmatn', 'sans-serif'],
+                    },
+                    colors: {
+                        water: {
+                            50: '#f0f9ff',
+                            100: '#e0f2fe',
+                            200: '#bae6fd',
+                            300: '#7dd3fc',
+                            400: '#38bdf8',
+                            500: '#0ea5e9',
+                            600: '#0284c7',
+                            700: '#0369a1',
+                        },
+                        tealsoft: {
+                            50: '#f0fdfa',
+                            100: '#ccfbf1',
+                            500: '#14b8a6',
+                            600: '#0d9488',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Vazirmatn', sans-serif;
+            background: linear-gradient(135deg, #e0f2fe 0%, #ccfbf1 50%, #f0f9ff 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* انیمیشن شناور بودن قطره آب */
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+        .animate-float {
+            animation: float 3s ease-in-out infinite;
+        }
+
+        /* انیمیشن ورود نرم کارت‌ها */
+        @keyframes fadeInScale {
+            0% { opacity: 0; transform: scale(0.96) translateY(10px); }
+            100% { opacity: 1; transform: scale(1) translateY(0); }
+        }
+        .fade-in-card {
+            animation: fadeInScale 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        /* استایل سفارشی دکمه‌های گزینه‌ها */
+        .option-btn {
+            transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .option-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 15px -3px rgba(14, 165, 233, 0.2);
+        }
+        .option-btn:active {
+            transform: scale(0.98);
+        }
+        .option-selected {
+            background: linear-gradient(to left, #0ea5e9, #14b8a6) !important;
+            color: white !important;
+            border-color: transparent !important;
+            box-shadow: 0 8px 20px -4px rgba(14, 165, 233, 0.4) !important;
+        }
+        .option-selected .option-letter {
+            background-color: rgba(255, 255, 255, 0.25) !important;
+            color: white !important;
+        }
+
+        /* انیمیشن نمودار دایره‌ای */
+        .donut-segment {
+            transition: stroke-dasharray 1s ease-out;
+        }
+    </style>
+</head>
+<body class="text-slate-800 antialiased flex flex-col items-center justify-center p-3 sm:p-6">
+
+    <!-- پس‌زمینه تزیینی موج و حباب -->
+    <div class="fixed top-10 left-10 w-32 h-32 bg-water-300/20 rounded-full blur-2xl pointer-events-none"></div>
+    <div class="fixed bottom-10 right-10 w-48 h-48 bg-tealsoft-500/15 rounded-full blur-3xl pointer-events-none"></div>
+
+    <!-- کانتینر اصلی برنامه -->
+    <div class="w-full max-w-3xl relative z-10 my-4">
+
+        <!-- ==================== صفحه ۱: خوش‌آمدگویی ==================== -->
+        <section id="welcome-screen" class="bg-white/90 backdrop-blur-md rounded-3xl shadow-xl border border-white p-6 sm:p-10 text-center fade-in-card">
+            <!-- آیکون SVG قطره آب شاد -->
+            <div class="flex justify-center mb-5">
+                <div class="w-24 h-24 sm:w-28 sm:h-28 bg-gradient-to-br from-water-100 to-tealsoft-100 rounded-full flex items-center justify-center shadow-inner animate-float border-4 border-white">
+                    <svg class="w-14 h-14 sm:w-16 sm:h-16 text-water-500 drop-shadow-md" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M32 6C32 6 12 28.5 12 42C12 53.0457 20.9543 62 32 62C43.0457 62 52 53.0457 52 42C52 28.5 32 6 32 6Z" fill="url(#dropGrad)"/>
+                        <path d="M22 40C22 40 21 47 26 51" stroke="white" stroke-width="3" stroke-linecap="round" stroke-opacity="0.7"/>
+                        <circle cx="25" cy="39" r="2.5" fill="#0369a1"/>
+                        <circle cx="39" cy="39" r="2.5" fill="#0369a1"/>
+                        <path d="M27 45C28.5 47.5 35.5 47.5 37 45" stroke="#0369a1" stroke-width="2.5" stroke-linecap="round"/>
+                        <defs>
+                            <linearGradient id="dropGrad" x1="12" y1="6" x2="52" y2="62" gradientUnits="userSpaceOnUse">
+                                <stop stop-color="#38bdf8"/>
+                                <stop offset="1" stop-color="#0284c7"/>
+                            </linearGradient>
+                        </defs>
+                    </svg>
+                </div>
+            </div>
+
+            <span class="inline-block bg-water-100 text-water-700 text-xs sm:text-sm font-bold px-4 py-1.5 rounded-full mb-3">
+                علوم تجربی پایه سوم ابتدایی
+            </span>
+            <h1 class="text-2xl sm:text-3xl font-extrabold text-slate-800 mb-3 leading-snug">
+                آزمون درس ۵ علوم سوم:<br class="sm:hidden"> <span class="text-transparent bg-clip-text bg-gradient-to-l from-water-600 to-tealsoft-600">آب، ماده باارزش</span>
+            </h1>
+            <p class="text-slate-600 text-sm sm:text-base max-w-md mx-auto mb-6 leading-relaxed">
+                این آزمون شامل <strong>۲۰ سوال چهارگزینه‌ای</strong> از چرخه آب، صرفه‌جویی و منابع آب است. در پایان آزمون، کارنامه و تحلیل کامل به همراه توضیحات نمایش داده می‌شود.
+            </p>
+
+            <!-- فیلد نام دانش‌آموز -->
+            <div class="max-w-sm mx-auto mb-6 text-right">
+                <label for="student-name" class="block text-sm font-semibold text-slate-700 mb-2 pr-1">
+                    نام و نام خانوادگی (اختیاری):
+                </label>
+                <div class="relative">
+                    <input type="text" id="student-name" placeholder="مثلاً: علی رضایی" 
+                           class="w-full px-4 py-3.5 rounded-2xl border-2 border-water-200 focus:border-water-500 focus:ring-4 focus:ring-water-100 outline-none transition text-slate-700 bg-water-50/50 text-sm sm:text-base">
+                </div>
+            </div>
+
+            <!-- اطلاعات سریع آزمون -->
+            <div class="grid grid-cols-3 gap-2 sm:gap-4 max-w-md mx-auto mb-8 text-xs sm:text-sm">
+                <div class="bg-water-50 rounded-2xl p-3 border border-water-100">
+                    <div class="font-bold text-water-700 text-base sm:text-lg">۲۰</div>
+                    <div class="text-slate-500">سوال تستی</div>
+                </div>
+                <div class="bg-tealsoft-50 rounded-2xl p-3 border border-tealsoft-100">
+                    <div class="font-bold text-tealsoft-600 text-base sm:text-lg">بدون زمان</div>
+                    <div class="text-slate-500">آرام پاسخ بده</div>
+                </div>
+                <div class="bg-indigo-50 rounded-2xl p-3 border border-indigo-100">
+                    <div class="font-bold text-indigo-600 text-base sm:text-lg">کارنامه</div>
+                    <div class="text-slate-500">تحلیل فوری</div>
+                </div>
+            </div>
+
+            <!-- دکمه شروع آزمون -->
+            <button id="start-btn" class="w-full sm:w-auto px-10 py-4 bg-gradient-to-l from-water-500 to-tealsoft-500 hover:from-water-600 hover:to-tealsoft-600 text-white font-bold text-lg rounded-2xl shadow-lg shadow-water-500/30 transition transform hover:-translate-y-0.5 active:scale-95 flex items-center justify-center gap-2 mx-auto">
+                <span>شروع آزمون</span>
+                <svg class="w-5 h-5 rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M14 5l7 7m0 0l-7 7m7-7H3"/>
+                </svg>
+            </button>
+        </section>
+
+
+        <!-- ==================== صفحه ۲: محیط آزمون ==================== -->
+        <section id="quiz-screen" class="hidden bg-white/95 backdrop-blur-md rounded-3xl shadow-xl border border-white p-5 sm:p-8 fade-in-card">
+            <!-- هدر و نوار پیشرفت -->
+            <div class="mb-6">
+                <div class="flex items-center justify-between text-xs sm:text-sm font-bold text-slate-600 mb-2">
+                    <span class="flex items-center gap-1.5 text-water-700 bg-water-50 px-3 py-1 rounded-full">
+                        <span>💧</span>
+                        <span id="question-counter">سوال ۱ از ۲۰</span>
+                    </span>
+                    <span id="progress-percent" class="text-tealsoft-600">۵٪</span>
+                </div>
+                <div class="w-full h-3 bg-water-100 rounded-full overflow-hidden p-0.5">
+                    <div id="progress-bar" class="h-full bg-gradient-to-l from-water-500 to-tealsoft-500 rounded-full transition-all duration-500 ease-out" style="width: 5%"></div>
+                </div>
+            </div>
+
+            <!-- کارت سوال -->
+            <div id="question-container" class="mb-6">
+                <h2 id="question-text" class="text-lg sm:text-xl font-bold text-slate-800 leading-relaxed mb-6 min-h-[3.5rem]">
+                    متن سوال در اینجا قرار می‌گیرد...
+                </h2>
+
+                <!-- گزینه‌ها -->
+                <div id="options-container" class="grid grid-cols-1 gap-3">
+                    <!-- گزینه‌ها توسط جاوااسکریپت ساخته می‌شوند -->
+                </div>
+            </div>
+
+            <!-- دکمه‌های ناوبری قبلی و بعدی / پایان -->
+            <div class="flex items-center justify-between gap-3 pt-4 border-t border-slate-100">
+                <button id="prev-btn" class="px-5 py-3 rounded-xl font-bold text-sm sm:text-base bg-slate-100 text-slate-600 hover:bg-slate-200 transition disabled:opacity-40 disabled:cursor-not-allowed flex items-center gap-1.5">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7"/>
+                    </svg>
+                    <span>قبلی</span>
+                </button>
+
+                <button id="next-btn" class="px-6 py-3 rounded-xl font-bold text-sm sm:text-base bg-gradient-to-l from-water-500 to-tealsoft-500 text-white shadow-md shadow-water-500/20 hover:from-water-600 hover:to-tealsoft-600 transition flex items-center gap-1.5">
+                    <span id="next-btn-text">سوال بعدی</span>
+                    <svg id="next-btn-icon" class="w-4 h-4 rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7"/>
+                    </svg>
+                </button>
+
+                <button id="finish-btn" class="hidden px-6 py-3 rounded-xl font-bold text-sm sm:text-base bg-gradient-to-l from-emerald-500 to-teal-500 text-white shadow-md shadow-emerald-500/30 hover:from-emerald-600 hover:to-teal-600 transition flex items-center gap-2">
+                    <span>پایان و مشاهده کارنامه</span>
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/>
+                    </svg>
+                </button>
+            </div>
+        </section>
+
+
+        <!-- ==================== صفحه ۳: کارنامه و تحلیل ==================== -->
+        <section id="result-screen" class="hidden space-y-6 fade-in-card">
+            
+            <!-- کارت خلاصه نمره و نمودار -->
+            <div class="bg-white/95 backdrop-blur-md rounded-3xl shadow-xl border border-white p-6 sm:p-8 text-center">
+                <div class="inline-flex items-center gap-2 bg-water-50 text-water-700 px-4 py-1.5 rounded-full text-sm font-bold mb-3">
+                    <span>📋 کارنامه آزمون علوم سوم</span>
+                </div>
+                <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-800 mb-1">
+                    آفرین <span id="result-student-name" class="text-water-600">دانش‌آموز عزیز</span>!
+                </h2>
+                <p id="encouragement-msg" class="text-slate-600 font-medium text-sm sm:text-base mb-6">
+                    پیام تشویقی...
+                </p>
+
+                <!-- نمودار دایره‌ای و آمار اصلی -->
+                <div class="flex flex-col sm:flex-row items-center justify-center gap-8 mb-6">
+                    <!-- نمودار دایره‌ای SVG -->
+                    <div class="relative w-44 h-44 flex items-center justify-center">
+                        <svg class="w-full h-full -rotate-90" viewBox="0 0 100 100">
+                            <!-- پس‌زمینه خاکستری -->
+                            <circle cx="50" cy="50" r="40" fill="none" stroke="#e2e8f0" stroke-width="11"/>
+                            <!-- بخش غلط (قرمز) -->
+                            <circle id="donut-wrong" class="donut-segment" cx="50" cy="50" r="40" fill="none" stroke="#f43f5e" stroke-width="11" stroke-dasharray="0 251.2" stroke-dashoffset="0"/>
+                            <!-- بخش درست (سبز) -->
+                            <circle id="donut-correct" class="donut-segment" cx="50" cy="50" r="40" fill="none" stroke="#10b981" stroke-width="11" stroke-dasharray="0 251.2" stroke-dashoffset="0"/>
+                        </svg>
+                        <div class="absolute inset-0 flex flex-col items-center justify-center">
+                            <span id="result-percent" class="text-3xl font-extrabold text-slate-800">۰٪</span>
+                            <span class="text-xs text-slate-500 font-semibold">درصد قبولی</span>
+                        </div>
+                    </div>
+
+                    <!-- باکس‌های آمار -->
+                    <div class="grid grid-cols-2 gap-3 w-full max-w-xs text-right">
+                        <div class="col-span-2 bg-gradient-to-l from-water-500 to-tealsoft-500 text-white rounded-2xl p-4 flex items-center justify-between shadow-md shadow-water-500/20">
+                            <span class="font-bold text-sm">نمره کل از ۲۰:</span>
+                            <span id="result-score" class="text-2xl font-extrabold">۲۰ / ۲۰</span>
+                        </div>
+                        <div class="bg-emerald-50 border border-emerald-200 rounded-2xl p-3 text-center">
+                            <div id="count-correct" class="text-2xl font-extrabold text-emerald-600">۰</div>
+                            <div class="text-xs font-bold text-emerald-700 mt-0.5">پاسخ درست</div>
+                        </div>
+                        <div class="bg-rose-50 border border-rose-200 rounded-2xl p-3 text-center">
+                            <div id="count-wrong" class="text-2xl font-extrabold text-rose-600">۰</div>
+                            <div class="text-xs font-bold text-rose-700 mt-0.5">پاسخ غلط</div>
+                        </div>
+                        <div class="col-span-2 bg-slate-100 border border-slate-200 rounded-2xl p-2.5 flex items-center justify-between px-4">
+                            <span class="text-xs font-bold text-slate-600">تعداد بی‌پاسخ:</span>
+                            <span id="count-unanswered" class="text-base font-extrabold text-slate-700">۰</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- دکمه آزمون مجدد -->
+                <button id="restart-btn" class="px-8 py-3.5 bg-gradient-to-l from-water-500 to-tealsoft-500 hover:from-water-600 hover:to-tealsoft-600 text-white font-bold rounded-2xl shadow-lg shadow-water-500/25 transition transform hover:-translate-y-0.5 active:scale-95 inline-flex items-center gap-2">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/>
+                    </svg>
+                    <span>شروع دوباره آزمون</span>
+                </button>
+            </div>
+
+            <!-- لیست مرور کامل سوالات و پاسخنامه تشریحی -->
+            <div class="bg-white/95 backdrop-blur-md rounded-3xl shadow-xl border border-white p-5 sm:p-8">
+                <h3 class="text-lg sm:text-xl font-extrabold text-slate-800 mb-4 flex items-center gap-2 border-b border-slate-100 pb-3">
+                    <span>🔍</span>
+                    <span>مرور کامل سوالات و تحلیل پاسخ‌ها</span>
+                </h3>
+                <div id="review-list" class="space-y-4">
+                    <!-- لیست مرور سوالات توسط جاوااسکریپت ساخته می‌شود -->
+                </div>
+
+                <div class="mt-8 text-center">
+                    <button onclick="restartQuiz()" class="px-8 py-3.5 bg-water-100 hover:bg-water-200 text-water-700 font-bold rounded-2xl transition inline-flex items-center gap-2">
+                        <span>آزمون مجدد</span>
+                    </button>
+                </div>
+            </div>
+
+        </section>
+
+    </div>
+
+    <script>
+        // بانک ۲۰ سوال استاندارد درس ۵ علوم سوم ابتدایی (آب، ماده باارزش)
+        const quizData = [
+            {
+                question: "وقتی آب در اثر گرمای خورشید به بخار تبدیل می‌شود و به هوا می‌رود، به این تغییر چه می‌گویند؟",
+                options: ["انجماد", "تبخیر", "ذوب", "میعان"],
+                correct: 1,
+                explanation: "تبدیل آب (مایع) به بخار آب (گاز) بر اثر گرما را تبخیر می‌گویند."
+            },
+            {
+                question: "در کدام حالت زیر، بخار آب بر اثر سرد شدن دوباره به قطره‌های آب تبدیل می‌شود؟",
+                options: ["ذوب شدن یخ", "جوشیدن آب در کتری", "سرد شدن بخار آب و تشکیل ابر", "یخ زدن آب در فریزر"],
+                correct: 2,
+                explanation: "تبدیل بخار آب به قطره‌های آب در اثر سرما (میعان) باعث تشکیل ابر و شبنم می‌شود."
+            },
+            {
+                question: "مهم‌ترین منبع گرما برای به حرکت درآوردن چرخه آب در طبیعت چیست؟",
+                options: ["باد", "آتش", "خورشید", "ماه"],
+                correct: 2,
+                explanation: "گرمای خورشید آب دریاها و رودخانه‌ها را تبخیر می‌کند و چرخه آب را می‌چرخاند."
+            },
+            {
+                question: "بیشتر سطح کره زمین را چه چیزی پوشانده است؟",
+                options: ["خشکی‌ها و کوه‌ها", "جنگل‌ها", "آب (دریاها و اقیانوس‌ها)", "بیابان‌ها"],
+                correct: 2,
+                explanation: "حدود سه چهارم (۷۵ درصد) سطح کره زمین را آب پوشانده است."
+            },
+            {
+                question: "کدام یک از موارد زیر جزو آب‌های «شور» است؟",
+                options: ["چشمه", "رودخانه", "دریا و اقیانوس", "چاه"],
+                correct: 2,
+                explanation: "آب دریاها و اقیانوس‌ها شور است و برای نوشیدن و کشاورزی مناسب نیست."
+            },
+            {
+                question: "آب‌هایی که به درون زمین نفوذ می‌کنند و بین سنگ‌ریزه‌ها و خاک جمع می‌شوند چه نام دارند؟",
+                options: ["آب‌های سطحی", "آب‌های زیرزمینی", "آب‌های شور", "یخچال‌های طبیعی"],
+                correct: 1,
+                explanation: "آب باران و برف که در زمین فرو می‌رود، آب‌های زیرزمینی (مثل چاه و چشمه) را می‌سازد."
+            },
+            {
+                question: "چرا آب برای بدن انسان، جانوران و گیاهان ماده بسیار باارزشی است؟",
+                options: ["فقط برای شنا کردن خوب است", "همه موجودات زنده برای زنده ماندن به آب نیاز دارند", "فقط در کارخانه‌ها مصرف می‌شود", "باعث تاریک شدن هوا می‌شود"],
+                correct: 1,
+                explanation: "بدون آب هیچ موجود زنده‌ای نمی‌تواند زنده بماند و رشد کند."
+            },
+            {
+                question: "کدام یک از کارهای زیر باعث صرفه‌جویی در مصرف آب می‌شود؟",
+                options: ["باز گذاشتن شیر آب هنگام مسواک زدن", "شستن حیاط با شلنگ آب", "استفاده از لیوان هنگام مسواک زدن", "حمام کردن بسیار طولانی"],
+                correct: 2,
+                explanation: "استفاده از یک لیوان آب هنگام مسواک زدن از هدر رفتن مقدار زیادی آب جلوگیری می‌کند."
+            },
+            {
+                question: "تبدیل آب مایع به یخ در فریزر چه نام دارد؟",
+                options: ["ذوب", "انجماد", "تبخیر", "میعان"],
+                correct: 1,
+                explanation: "وقتی آب در اثر سرمای زیاد سفت و جامد (یخ) می‌شود، به آن انجماد می‌گویند."
+            },
+            {
+                question: "کدام کار باعث آلوده شدن آب رودخانه‌ها و دریاها می‌شود؟",
+                options: ["کاشتن درخت در کنار رودخانه", "ریختن زباله و فاضلاب در آب", "جمع‌آوری زباله‌ها از ساحل", "صرفه‌جویی در مصرف آب"],
+                correct: 1,
+                explanation: "ریختن زباله، پلاستیک و فاضلاب باعث آلودگی آب و مرگ ماهی‌ها می‌شود."
+            },
+            {
+                question: "اگر شیشه عینک یا شیشه پنجره در زمستان بخار بگیرد و قطره آب روی آن جمع شود، چه اتفاقی افتاده است؟",
+                options: ["بخار آب سرد شده و به مایع تبدیل شده است", "آب شیشه تبخیر شده است", "شیشه ذوب شده است", "آب یخ زده است"],
+                correct: 0,
+                explanation: "برخورد بخار آب با سطح سرد شیشه باعث سرد شدن و تبدیل آن به قطره آب می‌شود."
+            },
+            {
+                question: "بهترین زمان برای آبیاری باغچه و گلدان‌ها چه زمانی است تا آب کمتر تبخیر شود؟",
+                options: ["وسط روز و ظهر تابستان", "صبح زود یا عصر", "وقتی آفتاب بسیار تند است", "فرقی نمی‌کند"],
+                correct: 1,
+                explanation: "در صبح زود یا عصر هوا خنک‌تر است و آب کمتر تبخیر می‌شود و گیاه بهتر آب می‌خورد."
+            },
+            {
+                question: "وقتی یخ را در آفتاب بگذاریم، آب می‌شود. به این تغییر چه می‌گویند؟",
+                options: ["انجماد", "تبخیر", "ذوب", "میعان"],
+                correct: 2,
+                explanation: "تبدیل یخ (جامد) به آب (مایع) بر اثر گرما را ذوب شدن می‌گویند."
+            },
+            {
+                question: "آب لوله‌کشی خانه‌ها قبل از رسیدن به خانه ما کجا تصفیه (تمیز) می‌شود؟",
+                options: ["در دریا", "در تصفیه‌خانه", "در آسمان", "در مزرعه"],
+                correct: 1,
+                explanation: "آب در تصفیه‌خانه با دستگاه‌های مخصوص میکروب‌زدایی و تمیز می‌شود تا سالم باشد."
+            },
+            {
+                question: "کدام یک از جانوران زیر در آب‌های آلوده نمی‌توانند به خوبی زندگی کنند؟",
+                options: ["ماهی‌ها و قورباغه‌ها", "شترها", "گنجشک‌ها", "سنجاب‌ها"],
+                correct: 0,
+                explanation: "آب آلوده اکسیژن کمی دارد و باعث بیمار شدن و مرگ جانوران آبزی مثل ماهی‌ها می‌شود."
+            },
+            {
+                question: "کدام یک از موارد زیر نمونه‌ای از «آب شیرین» است که در طبیعت پیدا می‌شود؟",
+                options: ["آب اقیانوس اطلس", "آب دریای خزر", "آب چشمه و رودخانه", "آب خلیج فارس"],
+                correct: 2,
+                explanation: "آب چشمه‌ها، رودخانه‌ها و چاه‌های آب شیرین، منبع اصلی آب آشامیدنی ما هستند."
+            },
+            {
+                question: "در چرخه آب، بعد از اینکه بخار آب بالا رفت و ابرها به وجود آمدند، اگر ابرها بیشتر سرد شوند چه اتفاقی می‌افتد؟",
+                options: ["ابرها ناپدید می‌شوند", "باران یا برف می‌بارد", "خورشید خاموش می‌شود", "دریاها خشک می‌شوند"],
+                correct: 1,
+                explanation: "سرد شدن ابرها باعث سنگین شدن قطره‌ها و بارش باران یا برف به زمین می‌شود."
+            },
+            {
+                question: "چرا نباید لباس‌های کثیف را در آب رودخانه بشوییم؟",
+                options: ["چون لباس‌ها پاره می‌شوند", "چون مواد شوینده آب را آلوده می‌کنند", "چون آب رودخانه گرم است", "چون هوا بارانی می‌شود"],
+                correct: 1,
+                explanation: "پودر و صابون در آب رودخانه باعث آلودگی آب و آسیب به گیاهان و ماهی‌ها می‌شود."
+            },
+            {
+                question: "در کدام فصل از سال، لباس‌های خیس روی بند رخت سریع‌تر خشک می‌شوند؟",
+                options: ["زمستان سرد و ابری", "تابستان گرم و آفتابی", "پاییز بارانی", "شب‌های سرد"],
+                correct: 1,
+                explanation: "گرمای بیشتر خورشید در تابستان باعث می‌شود آب لباس‌ها سریع‌تر تبخیر شود."
+            },
+            {
+                question: "اگر در خانه متوجه شویم یک شیر آب چکه می‌کند، چه کاری باید انجام دهیم؟",
+                options: ["کاری نکنیم تا خودبه‌خود درست شود", "به بزرگ‌ترها اطلاع دهیم تا آن را تعمیر کنند", "شیر آب را بیشتر باز کنیم", "پنجره را ببندیم"],
+                correct: 1,
+                explanation: "تعمیر شیر آب چکه کن باعث می‌شود هر روز چندین لیتر آب پاک هدر نرود."
+            }
+        ];
+
+        // متغیرهای وضعیت آزمون
+        let currentQuestionIndex = 0;
+        let userAnswers = new Array(quizData.length).fill(null);
+        let studentName = "";
+
+        // المان‌های DOM
+        const welcomeScreen = document.getElementById('welcome-screen');
+        const quizScreen = document.getElementById('quiz-screen');
+        const resultScreen = document.getElementById('result-screen');
+
+        const startBtn = document.getElementById('start-btn');
+        const studentNameInput = document.getElementById('student-name');
+
+        const questionCounter = document.getElementById('question-counter');
+        const progressPercent = document.getElementById('progress-percent');
+        const progressBar = document.getElementById('progress-bar');
+        const questionText = document.getElementById('question-text');
+        const optionsContainer = document.getElementById('options-container');
+
+        const prevBtn = document.getElementById('prev-btn');
+        const nextBtn = document.getElementById('next-btn');
+        const finishBtn = document.getElementById('finish-btn');
+        const restartBtn = document.getElementById('restart-btn');
+
+        // تبدیل اعداد انگلیسی به فارسی
+        function toPersianDigits(num) {
+            const persianDigits = ['۰', '۱', '۲', '۳', '۴', '۵', '۶', '۷', '۸', '۹'];
+            return num.toString().replace(/\d/g, x => persianDigits[x]);
+        }
+
+        // حروف گزینه‌ها
+        const optionLetters = ['الف', 'ب', 'ج', 'د'];
+
+        // شروع آزمون
+        startBtn.addEventListener('click', () => {
+            studentName = studentNameInput.value.trim();
+            welcomeScreen.classList.add('hidden');
+            quizScreen.classList.remove('hidden');
+            currentQuestionIndex = 0;
+            userAnswers.fill(null);
+            renderQuestion();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+
+        // نمایش سوال فعلی
+        function renderQuestion() {
+            const currentQ = quizData[currentQuestionIndex];
+            
+            // به‌روزرسانی نوار پیشرفت
+            const qNum = currentQuestionIndex + 1;
+            const total = quizData.length;
+            const percent = Math.round((qNum / total) * 100);
+            
+            questionCounter.textContent = `سوال ${toPersianDigits(qNum)} از ${toPersianDigits(total)}`;
+            progressPercent.textContent = `${toPersianDigits(percent)}٪`;
+            progressBar.style.width = `${percent}%`;
+
+            // متن سوال
+            questionText.textContent = `${toPersianDigits(qNum)}. ${currentQ.question}`;
+
+            // ساخت گزینه‌ها
+            optionsContainer.innerHTML = '';
+            currentQ.options.forEach((optText, idx) => {
+                const isSelected = userAnswers[currentQuestionIndex] === idx;
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = `option-btn w-full text-right p-4 rounded-2xl border-2 flex items-center gap-3.5 text-sm sm:text-base font-medium cursor-pointer ${
+                    isSelected 
+                        ? 'option-selected border-transparent' 
+                        : 'bg-water-50/40 border-water-100 text-slate-700 hover:border-water-300 hover:bg-water-50'
+                }`;
+                
+                btn.innerHTML = `
+                    <span class="option-letter w-8 h-8 rounded-xl flex items-center justify-center text-xs sm:text-sm font-bold shrink-0 ${
+                        isSelected ? 'bg-white/25 text-white' : 'bg-white text-water-600 shadow-sm border border-water-100'
+                    }">
+                        ${optionLetters[idx]}
+                    </span>
+                    <span class="leading-snug">${optText}</span>
+                `;
+
+                btn.addEventListener('click', () => selectOption(idx));
+                optionsContainer.appendChild(btn);
+            });
+
+            // وضعیت دکمه‌های ناوبری
+            prevBtn.disabled = currentQuestionIndex === 0;
+            
+            if (currentQuestionIndex === total - 1) {
+                nextBtn.classList.add('hidden');
+                finishBtn.classList.remove('hidden');
+            } else {
+                nextBtn.classList.remove('hidden');
+                finishBtn.classList.add('hidden');
+            }
+        }
+
+        // انتخاب گزینه
+        function selectOption(optionIndex) {
+            userAnswers[currentQuestionIndex] = optionIndex;
+            renderQuestion();
+        }
+
+        // دکمه قبلی
+        prevBtn.addEventListener('click', () => {
+            if (currentQuestionIndex > 0) {
+                currentQuestionIndex--;
+                renderQuestion();
+            }
+        });
+
+        // دکمه بعدی
+        nextBtn.addEventListener('click', () => {
+            if (currentQuestionIndex < quizData.length - 1) {
+                currentQuestionIndex++;
+                renderQuestion();
+            }
+        });
+
+        // پایان آزمون و نمایش کارنامه
+        finishBtn.addEventListener('click', () => {
+            showResults();
+        });
+
+        // محاسبه و نمایش نتایج
+        function showResults() {
+            quizScreen.classList.add('hidden');
+            resultScreen.classList.remove('hidden');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+
+            // محاسبه آمار
+            let correctCount = 0;
+            let wrongCount = 0;
+            let unansweredCount = 0;
+
+            quizData.forEach((q, idx) => {
+                if (userAnswers[idx] === null) {
+                    unansweredCount++;
+                } else if (userAnswers[idx] === q.correct) {
+                    correctCount++;
+                } else {
+                    wrongCount++;
+                }
+            });
+
+            const total = quizData.length;
+            const percent = Math.round((correctCount / total) * 100);
+
+            // نام دانش‌آموز
+            document.getElementById('result-student-name').textContent = studentName || 'دانش‌آموز عزیز';
+
+            // پیام تشویقی متناسب با نمره
+            const msgEl = document.getElementById('encouragement-msg');
+            if (correctCount >= 18) {
+                msgEl.textContent = "فوق‌العاده بود! 🌟 تو همه چیز را درباره آب و چرخه آن عالی یاد گرفته‌ای!";
+                msgEl.className = "text-emerald-600 font-bold text-sm sm:text-base mb-6";
+            } else if (correctCount >= 15) {
+                msgEl.textContent = "خیلی خوب بود! 👏 با یک مرور کوچک می‌توانی به نمره کامل ۲۰ برسی.";
+                msgEl.className = "text-water-600 font-bold text-sm sm:text-base mb-6";
+            } else if (correctCount >= 10) {
+                msgEl.textContent = "خوب تلاش کردی! 😊 حتماً پاسخ‌های غلط را در پایین بخوان تا بهتر یاد بگیری.";
+                msgEl.className = "text-amber-600 font-bold text-sm sm:text-base mb-6";
+            } else {
+                msgEl.textContent = "اشکالی نداره، یادگیری با تمرین بهتر میشه! 💪 یک‌بار دیگر درس ۵ را بخوان و دوباره امتحان بده.";
+                msgEl.className = "text-rose-600 font-bold text-sm sm:text-base mb-6";
+            }
+
+            // نمایش اعداد در کارنامه
+            document.getElementById('result-percent').textContent = `${toPersianDigits(percent)}٪`;
+            document.getElementById('result-score').textContent = `${toPersianDigits(correctCount)} از ${toPersianDigits(total)}`;
+            document.getElementById('count-correct').textContent = toPersianDigits(correctCount);
+            document.getElementById('count-wrong').textContent = toPersianDigits(wrongCount);
+            document.getElementById('count-unanswered').textContent = toPersianDigits(unansweredCount);
+
+            // رسم نمودار دایره‌ای SVG
+            const circumference = 2 * Math.PI * 40; // ~251.3
+            const correctDash = (correctCount / total) * circumference;
+            const wrongDash = (wrongCount / total) * circumference;
+
+            const donutCorrect = document.getElementById('donut-correct');
+            const donutWrong = document.getElementById('donut-wrong');
+
+            // تاخیر کوچک برای اجرای نرم انیمیشن نمودار
+            setTimeout(() => {
+                donutCorrect.setAttribute('stroke-dasharray', `${correctDash} ${circumference}`);
+                donutWrong.setAttribute('stroke-dasharray', `${wrongDash} ${circumference}`);
+                donutWrong.setAttribute('stroke-dashoffset', `${-correctDash}`);
+            }, 150);
+
+            // ساخت لیست مرور کامل سوالات
+            const reviewList = document.getElementById('review-list');
+            reviewList.innerHTML = '';
+
+            quizData.forEach((q, idx) => {
+                const userAns = userAnswers[idx];
+                const isCorrect = userAns === q.correct;
+                const isUnanswered = userAns === null;
+
+                let cardBorder = 'border-emerald-200 bg-emerald-50/40';
+                let badge = `<span class="bg-emerald-100 text-emerald-700 text-xs font-bold px-2.5 py-1 rounded-full shrink-0">✓ درست</span>`;
+
+                if (isUnanswered) {
+                    cardBorder = 'border-slate-200 bg-slate-50/70';
+                    badge = `<span class="bg-slate-200 text-slate-600 text-xs font-bold px-2.5 py-1 rounded-full shrink-0">بی‌پاسخ</span>`;
+                } else if (!isCorrect) {
+                    cardBorder = 'border-rose-200 bg-rose-50/40';
+                    badge = `<span class="bg-rose-100 text-rose-700 text-xs font-bold px-2.5 py-1 rounded-full shrink-0">✗ غلط</span>`;
+                }
+
+                const userAnsText = isUnanswered ? 'پاسخی انتخاب نشده' : q.options[userAns];
+                const correctAnsText = q.options[q.correct];
+
+                const item = document.createElement('div');
+                item.className = `p-4 rounded-2xl border ${cardBorder} transition`;
+                item.innerHTML = `
+                    <div class="flex items-start justify-between gap-3 mb-2">
+                        <h4 class="font-bold text-slate-800 text-sm sm:text-base leading-snug">
+                            ${toPersianDigits(idx + 1)}. ${q.question}
+                        </h4>
+                        ${badge}
+                    </div>
+                    <div class="text-xs sm:text-sm space-y-1.5 mt-3">
+                        <p class="${isCorrect ? 'text-emerald-700 font-semibold' : (isUnanswered ? 'text-slate-500' : 'text-rose-700 font-semibold')}">
+                            پاسخ شما: <span>${userAnsText}</span>
+                        </p>
+                        ${!isCorrect ? `
+                        <p class="text-emerald-700 font-semibold">
+                            پاسخ صحیح: <span>${correctAnsText}</span>
+                        </p>` : ''}
+                        <div class="mt-2 pt-2 border-t border-slate-200/60 text-slate-600 flex items-start gap-1.5">
+                            <span>💡</span>
+                            <span>${q.explanation}</span>
+                        </div>
+                    </div>
+                `;
+                reviewList.appendChild(item);
+            });
+        }
+
+        // آزمون مجدد
+        function restartQuiz() {
+            resultScreen.classList.add('hidden');
+            welcomeScreen.classList.remove('hidden');
+            // ریست کردن نمودار برای دفعه بعد
+            document.getElementById('donut-correct').setAttribute('stroke-dasharray', `0 251.2`);
+            document.getElementById('donut-wrong').setAttribute('stroke-dasharray', `0 251.2`);
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        restartBtn.addEventListener('click', restartQuiz);
+    </script>
+</body>
+</html>
